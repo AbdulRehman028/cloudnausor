@@ -18,7 +18,7 @@ function QueryForm({ brand, locale }: { brand: Brand; locale: Locale }) {
 }
 export function ContactSection(props: { brand: Brand; locale: Locale }) {
   return (
-    <Suspense fallback={<ContactForm {...props} />}>
+    <Suspense fallback={<ContactForm {...props} loading />}>
       <QueryForm {...props} />
     </Suspense>
   );

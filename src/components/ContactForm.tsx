@@ -12,12 +12,15 @@ export function ContactForm({
   initialInterest = "",
   product = "",
   role = "",
+  loading = false,
 }: {
   brand?: Brand;
   locale: Locale;
   initialInterest?: string;
   product?: string;
   role?: string;
+  /** Locks the placeholder copy, so nothing typed is lost when it is replaced. */
+  loading?: boolean;
 }) {
   void brand;
   const t = getMessages(locale);
@@ -68,96 +71,98 @@ export function ContactForm({
       <noscript>
         <p className="form-error">Enable JavaScript to send an enquiry.</p>
       </noscript>
-      <p className="form-note">{t.required}</p>
-      <div className="form-grid">
-        <label>
-          {t.name}
-          <input
-            autoComplete="name"
-            name="name"
-            required
-            minLength={2}
-            maxLength={100}
-          />
-        </label>
-        <label>
-          {t.email}
-          <input
-            autoComplete="email"
-            name="email"
-            type="email"
-            required
-            maxLength={254}
-          />
-        </label>
-      </div>
-      <div className="form-grid">
-        <label>
-          {t.organisation}
-          <input
-            autoComplete="organization"
-            name="company"
-            required
-            minLength={2}
-            maxLength={160}
-          />
-        </label>
-        <label>
-          {t.interest}
-          <select
-            name="interest"
-            required
-            defaultValue={
-              values.includes(initialInterest) ? initialInterest : ""
-            }
-          >
-            <option value="" disabled>
-              {t.select}
-            </option>
-            {values.map((value) => (
-              <option key={value} value={value}>
-                {t.options[values.indexOf(value)]}
+      <fieldset className="contents" disabled={loading}>
+        <p className="form-note">{t.required}</p>
+        <div className="form-grid">
+          <label>
+            {t.name}
+            <input
+              autoComplete="name"
+              name="name"
+              required
+              minLength={2}
+              maxLength={100}
+            />
+          </label>
+          <label>
+            {t.email}
+            <input
+              autoComplete="email"
+              name="email"
+              type="email"
+              required
+              maxLength={254}
+            />
+          </label>
+        </div>
+        <div className="form-grid">
+          <label>
+            {t.organisation}
+            <input
+              autoComplete="organization"
+              name="company"
+              required
+              minLength={2}
+              maxLength={160}
+            />
+          </label>
+          <label>
+            {t.interest}
+            <select
+              name="interest"
+              required
+              defaultValue={
+                values.includes(initialInterest) ? initialInterest : ""
+              }
+            >
+              <option value="" disabled>
+                {t.select}
               </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <label>
-        {t.message}
-        <textarea
-          name="message"
-          rows={5}
-          required
-          minLength={20}
-          maxLength={4000}
-          defaultValue={
-            role
-              ? `I would like to discuss ${role} for our team or project. `
-              : product
-                ? `I would like to learn more about ${product}. `
-                : ""
-          }
-        />
-      </label>
-      <div className="honeypot" aria-hidden="true">
+              {values.map((value) => (
+                <option key={value} value={value}>
+                  {t.options[values.indexOf(value)]}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
         <label>
-          Website
-          <input name="website" tabIndex={-1} autoComplete="off" />
+          {t.message}
+          <textarea
+            name="message"
+            rows={5}
+            required
+            minLength={20}
+            maxLength={4000}
+            defaultValue={
+              role
+                ? `I would like to discuss ${role} for our team or project. `
+                : product
+                  ? `I would like to learn more about ${product}. `
+                  : ""
+            }
+          />
         </label>
-      </div>
-      <label className="checkbox-label">
-        <input type="checkbox" name="consent" required />
-        <span>
-          {t.consent} <a href={`/${locale}/privacy`}>{t.privacy}</a>
-        </span>
-      </label>
-      <button
-        className="button"
-        type="submit"
-        disabled={!hydrated || status === "sending"}
-      >
-        {status === "sending" ? t.sending : t.send}
-      </button>
+        <div className="honeypot" aria-hidden="true">
+          <label>
+            Website
+            <input name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
+        <label className="checkbox-label">
+          <input type="checkbox" name="consent" required />
+          <span>
+            {t.consent} <a href={`/${locale}/privacy`}>{t.privacy}</a>
+          </span>
+        </label>
+        <button
+          className="button"
+          type="submit"
+          disabled={!hydrated || status === "sending"}
+        >
+          {status === "sending" ? t.sending : t.send}
+        </button>
+      </fieldset>
       <div aria-live="polite" aria-atomic="true">
         {status === "success" && (
           <p className="form-success" role="status">

@@ -41,3 +41,8 @@ it("supports offshore staffing enquiries and shows delivery unavailability hones
   );
   expect(screen.queryByText(/has been delivered/)).not.toBeInTheDocument();
 });
+
+it("locks the placeholder form so typed text is never lost", () => {
+  render(<ContactForm brand="cloudnausor" locale="en" loading />);
+  expect(screen.getByLabelText("Your name")).toBeDisabled();
+});
