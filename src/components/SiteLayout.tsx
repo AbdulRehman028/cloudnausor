@@ -1,18 +1,27 @@
 import Link from "next/link";
+import Image from "next/image";
 import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { ecosystem, getMessages, type Company, type Locale } from "@/content";
+import {
+  contactDetails,
+  ecosystem,
+  getMessages,
+  type Company,
+  type Locale,
+} from "@/content";
 import { siteOrigin } from "@/lib";
+import { manrope } from "@/lib/fonts";
+import { Brand } from "./cloudnausor/Brand";
+import { ContactDetails } from "./cloudnausor/ContactDetails";
 import { MobileNavigation } from "./MobileNavigation";
 import { PrimaryNavigation } from "./PrimaryNavigation";
-
+import { NavigationReset } from "./NavigationReset";
 export function resolveLocale(_company: Company, value: string): Locale {
   if (value !== "en") notFound();
   setRequestLocale(value);
   return "en";
 }
-
 export async function SiteLayout({
   company,
   locale: value,
@@ -22,9 +31,8 @@ export async function SiteLayout({
   locale: string;
   children: React.ReactNode;
 }) {
-  const locale = resolveLocale(company, value);
-  setRequestLocale(locale);
-  const t = getMessages(locale);
+  const locale = resolveLocale(company, value),
+    t = getMessages(locale);
   const schema = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -32,96 +40,119 @@ export async function SiteLayout({
     url: siteOrigin(company),
     description: company.description,
     areaServed: "Worldwide",
+    email: contactDetails.email,
+    telephone: contactDetails.phones,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress:
+        "First Floor, No: 16, 1st Cross St, opp. to J.K Tower, Mohan Nagar, Aruthra Nagar",
+      addressLocality: "Puducherry",
+      postalCode: "605005",
+      addressCountry: "IN",
+    },
   };
   return (
-    <html lang={locale} data-scroll-behavior="smooth">
-      <body data-brand={company.id}>
+    <html lang={locale} className={manrope.variable}>
+      <body data-brand="cloudnausor">
         <NextIntlClientProvider locale={locale} messages={t}>
-          <a className="skip-link" href="#main">
-            {t.skip}
-          </a>
-          <header className="site-header">
-            <div className="container header-inner">
-              <Link
-                className="brand"
-                href={`/${locale}`}
-                aria-label={`${company.name} home`}
-              >
-                <span className="brand-symbol" aria-hidden="true">
-                  c
-                </span>
-                {company.name}
-                <span className="brand-period">.</span>
-              </Link>
-              <PrimaryNavigation company={company} locale={locale} />
-              <div className="header-actions">
+          <div className="cn-site" data-motion="static">
+            <NavigationReset />
+            <a className="skip-link" href="#main">
+              {t.skip}
+            </a>
+            <header className="site-header">
+              <div className="container header-inner">
                 <Link
-                  className="button button-small"
-                  href={`/${locale}/contact`}
+                  className="brand"
+                  href="/en"
+                  aria-label="CloudNausor home"
                 >
-                  {t.contact}
+                  <Brand />
                 </Link>
-              </div>
-              <MobileNavigation company={company} locale={locale} />
-            </div>
-          </header>
-          <main id="main" tabIndex={-1}>
-            {children}
-          </main>
-          <footer className="site-footer">
-            <div className="container">
-              <div className="footer-top">
-                <div>
-                  <Link className="brand" href={`/${locale}`}>
-                    {company.name}
-                    <span className="brand-period">.</span>
+                <PrimaryNavigation company={company} locale={locale} />
+                <div className="header-actions">
+                  <Link className="button button-small" href="/en/contact">
+                    {t.contact}
                   </Link>
-                  <p>{t.footerLine}</p>
-                  <span className="eyebrow">{company.country}</span>
                 </div>
-                <div>
-                  <h2>{t.company}</h2>
-                  {["about", "industries", "resources"].map((slug) => (
-                    <Link key={slug} href={`/${locale}/${slug}`}>
-                      {
-                        company.pages.find((page) => page.slug === slug)
-                          ?.eyebrow
-                      }
+                <MobileNavigation company={company} locale={locale} />
+              </div>
+            </header>
+            <main id="main" tabIndex={-1}>
+              {children}
+            </main>
+            <footer className="site-footer">
+              <div className="container">
+                <div className="footer-top">
+                  <div className="cn-footer-brand">
+                    <Link className="brand" href="/en">
+                      <Brand />
                     </Link>
-                  ))}
+                    <p>
+                      AI engineering, software development and dedicated remote
+                      teams from India.
+                    </p>
+                  </div>
+                  <div>
+                    <h2>Technology</h2>
+                    <Link href="/en/ai-development">AI engineering</Link>
+                    <Link href="/en/software-development">
+                      Software development
+                    </Link>
+                    <Link href="/en/technology">Enterprise technology</Link>
+                    <Link href="/en/products">AI product portfolio</Link>
+                  </div>
+                  <div>
+                    <h2>Talent</h2>
+                    <Link href="/en/staffing">Offshore staffing</Link>
+                    <Link href="/en/hire-remote-teams">
+                      Dedicated remote teams
+                    </Link>
+                    <Link href="/en/engagement-models">Engagement models</Link>
+                    <Link href="/en/careers">Careers</Link>
+                  </div>
+                  <div>
+                    <h2>Company</h2>
+                    <Link href="/en/about">About CloudNausor</Link>
+                    <Link href="/en/industries">Industries</Link>
+                    <Link href="/en/resources">Insights & resources</Link>
+                    <Link href="/en/partners">Partnerships</Link>
+                    <Link href="/en/contact">{t.contact}</Link>
+                  </div>
                 </div>
-                <div>
-                  <h2>{t.connect}</h2>
-                  <Link href={`/${locale}/contact`}>{t.contact}</Link>
-                  <Link href={`/${locale}/partners`}>
-                    {
-                      company.pages.find((page) => page.slug === "partners")
-                        ?.eyebrow
-                    }
-                  </Link>
-                  <Link href="/en/careers">Careers</Link>
+                <div className="cn-footer-lower">
+                  <div className="cn-ecosystem">
+                    <h2>Our ecosystem</h2>
+                    <div>
+                      {ecosystem.map((item) => (
+                        <a key={item.id} href={item.domain}>
+                          {item.name}
+                          <span>{item.country.split(" · ")[0]}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="cn-footer-reach">
+                    <h2>Reach us</h2>
+                    <ContactDetails />
+                  </div>
+                  <Image
+                    className="cn-original-logo"
+                    src="/images/cloudnausor-logo.png"
+                    width={140}
+                    height={140}
+                    alt="CloudNausor Technologies original logo"
+                  />
                 </div>
-                <div>
-                  <h2>{t.ecosystem}</h2>
-                  {ecosystem.map((item) => (
-                    <a key={item.id} href={item.domain}>
-                      {item.name}
-                      <span className="footer-country">
-                        {item.country.split(" · ")[0]}
-                      </span>
-                    </a>
-                  ))}
+                <div className="footer-bottom">
+                  <span>
+                    © {new Date().getFullYear()} CloudNausor. {t.rights}
+                  </span>
+                  <Link href="/en/privacy">{t.privacy}</Link>
                 </div>
               </div>
-              <div className="footer-bottom">
-                <span>
-                  © {new Date().getFullYear()} {company.name}. {t.rights}
-                </span>
-                <Link href={`/${locale}/privacy`}>{t.privacy}</Link>
-                <span>{company.country}</span>
-              </div>
-            </div>
-          </footer>
+            </footer>
+          </div>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{

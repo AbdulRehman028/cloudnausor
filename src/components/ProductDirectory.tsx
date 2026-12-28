@@ -1,7 +1,13 @@
 "use client";
 import { useState } from "react";
-import { products, getMessages, type Locale, type Brand } from "@/content";
-
+import Link from "next/link";
+import {
+  products,
+  productLinks,
+  getMessages,
+  type Locale,
+  type Brand,
+} from "@/content";
 export function ProductDirectory({
   locale,
   preview = false,
@@ -12,8 +18,8 @@ export function ProductDirectory({
   brand?: Brand;
 }) {
   void brand;
-  const t = getMessages(locale);
-  const [filter, setFilter] = useState("all");
+  const t = getMessages(locale),
+    [filter, setFilter] = useState("all");
   const filters = [
     ["all", t.filterAll],
     ["ai", t.filterAI],
@@ -27,6 +33,7 @@ export function ProductDirectory({
           {filters.map(([value, label]) => (
             <button
               key={value}
+              type="button"
               aria-pressed={filter === value}
               onClick={() => setFilter(value)}
             >
@@ -35,34 +42,43 @@ export function ProductDirectory({
           ))}
         </div>
       )}
-      <div className={preview ? "product-list preview" : "product-list"}>
+      <div className="cn-directory-grid">
         {products
           .filter((item) => filter === "all" || item.group === filter)
           .slice(0, preview ? 4 : undefined)
-          .map((product, index) => (
-            <article className="product-row" key={product.name}>
-              <div
-                className={`product-symbol symbol-${index % 4}`}
-                aria-hidden="true"
-              >
-                {["✳", "≋", "◉", "⌘"][index % 4]}
-              </div>
-              <div className="product-name">
-                <span className="eyebrow">{product.category}</span>
+          .map((product) => (
+            <article className="cn-directory-row" key={product.name}>
+              <div>
                 <h3>{product.name}</h3>
+                <p className="cn-product-kind">{product.category}</p>
+              </div>
+              <div>
+                <p>{product.description}</p>
                 {product.status === "In development" && (
-                  <span className="development">{t.development}</span>
+                  <span className="state state-open">{t.development}</span>
                 )}
               </div>
-              <p>{product.description}</p>
               <div className="product-links">
-                <a
+                {productLinks[product.name] && (
+                  <a
+                    className="text-link"
+                    href={productLinks[product.name]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit product website
+                    <span className="sr-only">
+                      : {product.name} (opens in a new tab)
+                    </span>
+                  </a>
+                )}
+                <Link
                   className="text-link"
                   href={`/${locale}/contact?interest=products&product=${encodeURIComponent(product.name)}`}
                 >
                   {t.productRequest}
                   <span className="sr-only">: {product.name}</span>
-                </a>
+                </Link>
               </div>
             </article>
           ))}

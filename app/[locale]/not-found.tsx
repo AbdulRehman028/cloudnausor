@@ -2,8 +2,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <section className="container error-page">
-      <p className="eyebrow">404</p>
-      <h1>Page not found.</h1>
+      <h1>We can’t find that page</h1>
       <p>
         This address does not lead to a CloudNausor page. Explore our
         engineering services or return to the homepage.

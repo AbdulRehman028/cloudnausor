@@ -12,16 +12,24 @@ export default function Image() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 80,
-        background: "#fcfbf8",
-        color: "#292d2c",
+        background:
+          "linear-gradient(100deg, #ffffff 0%, #d6eef9 45%, #6eb5dc 72%, #172445 100%)",
+        color: "#172445",
         fontFamily: "sans-serif",
       }}
     >
-      <div style={{ fontSize: 38 }}>CloudNausor.</div>
-      <div style={{ fontSize: 88, letterSpacing: -5, lineHeight: 1.1 }}>
-        Big ideas. The people to build them.
+      <div style={{ fontSize: 38 }}>CloudNausor</div>
+      <div
+        style={{
+          maxWidth: 780,
+          fontSize: 68,
+          letterSpacing: -2,
+          lineHeight: 1.1,
+        }}
+      >
+        Build what’s next. With the right people.
       </div>
-      <div style={{ fontSize: 24, color: "#a64928" }}>
+      <div style={{ fontSize: 24, color: "#0f5f8f" }}>
         India · Global delivery
       </div>
     </div>,

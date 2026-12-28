@@ -1,7 +1,7 @@
 # CloudNausor project instructions
 
 - This is the standalone CloudNausor application. Keep all imports, configuration and assets inside this repository; do not reference the original monorepo.
-- Keep business content in `src/content`. Preserve CloudNausor's warm editorial engineering & offshore staffing identity, accessible controls and reduced-motion fallbacks.
+- Keep business content in `src/content`. Use CloudNausor's supplied logo and night-navy, sky-blue and white identity (see `docs/DESIGN_SYSTEM.md`), accessible controls and reduced-motion fallbacks.
 - Do not publish another company's application here. Footer ecosystem links are external links only.
 - Use strict TypeScript, semantic HTML, visible keyboard focus and reduced-motion fallbacks.
 - Do not invent customers, statistics, certifications, addresses, product URLs or legal policies.

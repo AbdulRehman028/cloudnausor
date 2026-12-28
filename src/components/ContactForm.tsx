@@ -11,11 +11,13 @@ export function ContactForm({
   locale,
   initialInterest = "",
   product = "",
+  role = "",
 }: {
   brand?: Brand;
   locale: Locale;
   initialInterest?: string;
   product?: string;
+  role?: string;
 }) {
   void brand;
   const t = getMessages(locale);
@@ -129,7 +131,11 @@ export function ContactForm({
           minLength={20}
           maxLength={4000}
           defaultValue={
-            product ? `I would like to learn more about ${product}. ` : ""
+            role
+              ? `I would like to discuss ${role} for our team or project. `
+              : product
+                ? `I would like to learn more about ${product}. `
+                : ""
           }
         />
       </label>

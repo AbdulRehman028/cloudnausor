@@ -1,10 +1,23 @@
+import Image from "next/image";
 import Link from "next/link";
-import { DeliveryNetwork, Reveal } from "@/animations";
-import { getMessages, type Company, type Locale } from "@/content";
+import { cloudHome, type Company } from "@/content";
 import { metadata } from "@/lib";
 import { resolveLocale } from "./SiteLayout";
-import { ProductDirectory } from "./ProductDirectory";
-
+import { LogoCloud, MotionStage } from "@/animations";
+import { Icon } from "./cloudnausor/Icon";
+import { ServiceExplorer, TalentGrid } from "./cloudnausor/Explorers";
+import {
+  DivisionsSection,
+  PlatformsSection,
+  ProductsSection,
+  IndustriesSection,
+  EngagementModels,
+  ProcessSection,
+  FaqSection,
+  CallToAction,
+  SectionHeading,
+} from "./cloudnausor/Sections";
+export { CallToAction } from "./cloudnausor/Sections";
 export function homeMetadata(company: Company, value: string) {
   const locale = resolveLocale(company, value);
   return metadata(
@@ -14,166 +27,107 @@ export function homeMetadata(company: Company, value: string) {
     company.description,
   );
 }
-
-export function CallToAction({ locale }: { locale: Locale }) {
-  const t = getMessages(locale);
-  return (
-    <section className="cta-section">
-      <div className="container cta-inner">
-        <div>
-          <p className="eyebrow">{t.contact}</p>
-          <h2>{t.ctaTitle}</h2>
-          <p>{t.ctaBody}</p>
-        </div>
-        <Link className="button" href={`/${locale}/contact`}>
-          {t.contact}
-        </Link>
-      </div>
-    </section>
-  );
-}
-
 export function HomePage({
   company,
-  locale: value,
+  locale,
 }: {
   company: Company;
   locale: string;
 }) {
-  const locale = resolveLocale(company, value);
-  const t = getMessages(locale);
+  resolveLocale(company, locale);
   return (
-    <>
-      <section className="hero hero-cloudnausor">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow hero-eyebrow">
-              <span className="region-rule" />
-              {company.country}
-            </p>
+    <MotionStage>
+      <section className="cn-hero">
+        <div className="container cn-hero-grid">
+          <div className="cn-hero-copy">
+            <p className="eyebrow">{cloudHome.eyebrow}</p>
             <h1>
-              {company.headline}
-              <br />
-              <em>{company.emphasis}</em>
+              {company.headline} <em>{company.emphasis}</em>
             </h1>
-            <p className="hero-description">{company.description}</p>
-            <div className="hero-actions">
-              <Link className="button" href={`/${locale}/technology`}>
-                {company.primary}
+            <p className="cn-hero-intro">{cloudHome.intro}</p>
+            <div className="cn-actions">
+              <Link
+                className="button button-sky"
+                href="/en/contact?interest=technology"
+              >
+                Discuss a project
               </Link>
-              <Link className="text-link" href={`/${locale}/staffing`}>
-                {company.secondary}
+              <Link className="button button-ghost" href="/en/staffing">
+                Hire a team
               </Link>
             </div>
-            <p className="hero-footnote">{company.region}</p>
           </div>
-          <div className="hero-art">
-            <div className="art-overline">{t.networkLabel}</div>
-            <DeliveryNetwork color="#c86639" />
-            <div className="art-caption">
-              <span>{t.networkCaption}</span>
-              <span className="art-asterisk" aria-hidden="true">
-                ✳
+          <div className="cn-hero-stage" aria-hidden="true">
+            <svg className="cn-hero-lines" viewBox="0 0 640 560">
+              {[
+                "M104 122C200 122 214 220 300 260",
+                "M536 122C452 122 430 210 340 260",
+                "M84 330C160 330 200 300 300 290",
+                "M560 330C480 330 440 300 340 290",
+                "M320 490V330",
+              ].map((d) => (
+                <g key={d}>
+                  <path d={d} />
+                  <path d={d} className="is-signal" pathLength="100" />
+                </g>
+              ))}
+            </svg>
+            <LogoCloud priority />
+            {cloudHome.platforms.slice(0, 5).map((platform) => (
+              <span
+                key={platform.id}
+                className={`hero-tile hero-tile-${platform.id}`}
+              >
+                <Image
+                  src={`/images/platforms/${platform.id}.png`}
+                  alt=""
+                  width={110}
+                  height={56}
+                  priority
+                />
               </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="division-section container"
-        aria-label="Two delivery divisions"
-      >
-        <Link className="division engineering" href="/en/technology">
-          <span className="eyebrow">Engineering</span>
-          <h2>
-            You have the vision.
-            <br />
-            Let’s build it.
-          </h2>
-          <p>
-            AI products, software engineering and technology implementation.
-          </p>
-          <span className="text-link">Explore engineering</span>
-        </Link>
-        <Link className="division staffing" href="/en/staffing">
-          <span className="eyebrow">Offshore staffing</span>
-          <h2>
-            You have the ambition.
-            <br />
-            Let’s find your team.
-          </h2>
-          <p>Indian technology specialists and dedicated remote teams.</p>
-          <span className="text-link">Explore offshore staffing</span>
-        </Link>
-      </section>
-
-      <section className="capabilities-section section-space">
-        <div className="container">
-          <Reveal>
-            <div className="section-heading">
-              <p className="eyebrow">{t.expertise}</p>
-              <h2>{t.capabilities}</h2>
-              <p>
-                Engineering expertise and delivery options shaped around your
-                next stage.
-              </p>
-            </div>
-          </Reveal>
-          <div className="capability-list">
-            {company.capabilities.map((item, index) => (
-              <Reveal key={item.title}>
-                <Link className="capability" href={`/${locale}/${item.href}`}>
-                  <span className="capability-icon" aria-hidden="true">
-                    {["✳", "⌘", "◎"][index]}
-                  </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                  <span className="capability-link">{t.explore}</span>
-                </Link>
-              </Reveal>
             ))}
           </div>
         </div>
+        <nav className="container cn-strip" aria-label="What we do">
+          {cloudHome.strip.map((item) => (
+            <Link key={item.href} href={item.href}>
+              <Icon name={item.icon} />
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </section>
-
-      <section className="portfolio-section section-space">
+      <DivisionsSection />
+      <PlatformsSection />
+      <section className="cn-services cn-section" id="engineering">
         <div className="container">
-          <div className="section-heading">
-            <p className="eyebrow">{t.portfolio}</p>
-            <h2>{t.portfolioTitle}</h2>
-            <p>{t.portfolioIntro}</p>
-          </div>
-          <ProductDirectory locale={locale} preview />
-          <Link className="button button-outline" href={`/${locale}/products`}>
-            {t.allProducts}
-          </Link>
+          <SectionHeading {...cloudHome.sections.services} />
+          <ServiceExplorer />
         </div>
       </section>
-
-      <section className="approach-section section-space">
-        <div className="container approach-grid">
-          <div>
-            <p className="eyebrow">{t.approach}</p>
-            <h2>{t.approachTitle}</h2>
-            <Link className="text-link" href={`/${locale}/solutions`}>
-              {t.read}
+      <section className="cn-talent cn-section" id="remote-talent">
+        <div className="container">
+          <SectionHeading {...cloudHome.sections.talent} />
+          <TalentGrid />
+          <div className="cn-actions cn-talent-foot">
+            <Link className="button button-sky" href="/en/staffing">
+              How offshore staffing works
             </Link>
           </div>
-          <div className="approach-steps">
-            {t.approachSteps.map((step) => (
-              <article key={step.title}>
-                <span className="step-dot" aria-hidden="true" />
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </div>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
-      <CallToAction locale={locale} />
-    </>
+      <ProductsSection />
+      <section className="cn-engagement cn-section">
+        <div className="container">
+          <SectionHeading {...cloudHome.sections.models} />
+          <EngagementModels />
+        </div>
+      </section>
+      <IndustriesSection />
+      <ProcessSection />
+      <FaqSection />
+      <CallToAction />
+    </MotionStage>
   );
 }

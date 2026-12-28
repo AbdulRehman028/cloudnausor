@@ -8,7 +8,7 @@ export const products = [
     group: "ai",
   },
   {
-    name: "Email Validation",
+    name: "Checkmaily",
     category: "Email intelligence",
     description:
       "Validate email lists and integrate email verification into your applications through an API.",

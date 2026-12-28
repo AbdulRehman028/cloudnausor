@@ -7,11 +7,12 @@ function QueryForm({ brand, locale }: { brand: Brand; locale: Locale }) {
   const query = useSearchParams();
   return (
     <ContactForm
-      key={`${query.get("interest") ?? ""}:${query.get("product") ?? ""}`}
+      key={`${query.get("interest") ?? ""}:${query.get("product") ?? ""}:${query.get("role") ?? ""}`}
       brand={brand}
       locale={locale}
       initialInterest={query.get("interest") ?? ""}
       product={(query.get("product") ?? "").slice(0, 100)}
+      role={(query.get("role") ?? "").slice(0, 100)}
     />
   );
 }

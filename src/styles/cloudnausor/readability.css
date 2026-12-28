@@ -1,0 +1,90 @@
+/* Keep task labels readable even in the compact mobile diagrams. */
+.cn-content-section {
+  scroll-margin-top: 0;
+}
+.cn-floating-card .cn-mini-team > span {
+  color: #2b5488;
+  font-weight: 600;
+}
+.cn-floating-card .cn-mini-team > span:nth-child(2) {
+  color: #344e15;
+}
+.cn-floating-card .cn-mini-team > span:nth-child(3) {
+  color: #1e6174;
+}
+.cn-code-footer > span {
+  color: #49689d;
+}
+.cn-contact-guidance span {
+  color: #536d90;
+}
+.cn-reveal-entered {
+  animation: cn-reveal-in 0.55s ease both;
+}
+@keyframes cn-reveal-in {
+  from {
+    translate: 0 12px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+.cn-service-tabs > button,
+.cn-role-tabs > button,
+.cn-pipeline-step strong,
+.mobile-menu > summary {
+  font-size: 0.875rem;
+}
+.cn-floating-card strong {
+  font-size: 0.875rem;
+}
+.cn-floating-card div > span,
+.cn-art-caption,
+.cn-global-caption,
+.cn-global-place small,
+.cn-pipeline-step div > span,
+.cn-visual-label,
+.cn-visual-foot,
+.cn-window-top > span,
+.cn-code-footer,
+.cn-screen-label,
+.cn-demo-label,
+.cn-team-skill {
+  font-size: 0.75rem;
+}
+.cn-global-place strong {
+  font-size: 0.875rem;
+}
+.cn-hero-note strong,
+.cn-global-place small,
+.cn-global-caption,
+.cn-pipeline-step div > span,
+.cn-screen-label,
+.cn-demo-label,
+.cn-role-copy .cn-role-note {
+  color: #506685;
+}
+.cn-floating-card div > span,
+.cn-art-caption {
+  color: #506b8f;
+}
+@media (max-width: 365px) {
+  .cn-floating-card strong {
+    font-size: 0.75rem;
+  }
+  .cn-floating-card div > span {
+    font-size: 0.75rem;
+  }
+  .cn-team-skill {
+    font-size: 0.7rem;
+  }
+  .cn-global-place strong {
+    font-size: 0.8rem;
+  }
+  .cn-global-place small {
+    font-size: 0.7rem;
+  }
+  .cn-visual-foot {
+    font-size: 0.75rem;
+  }
+}

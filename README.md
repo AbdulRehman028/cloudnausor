@@ -1,6 +1,8 @@
 # CloudNausor
 
-Standalone corporate website for CloudNausor. This repository contains its complete Next.js application, content, design system, 3D delivery-network animation, API handler and tests. It has no dependency on the original WebREdesign monorepo or either other company's application.
+Standalone corporate website for CloudNausor: a complete Next.js application with its own content, visual identity, API handler and tests. It has no dependency on the original WebREdesign monorepo or either other company's application.
+
+The homepage opens with the logo's cloud in 3D, linked to the platforms CloudNausor works with. The staffing page has a planner showing the working hours a client's city shares with India. The site covers all 22 English content URLs. See [the design system](docs/DESIGN_SYSTEM.md), [assets and licences](docs/ASSETS.md) and [current validation](docs/QA.md). There are no invented testimonials or customer metrics; sample documents are labelled "Example".
 
 ## Run locally
 
@@ -29,16 +31,16 @@ Browser tests start this repository's production build on port 3502 and stop it 
 
 ## Structure
 
-| Path              | Purpose                                                         |
-| ----------------- | --------------------------------------------------------------- |
-| `app/`            | Page routes, metadata, social images and contact API            |
-| `src/content/`    | CloudNausor company, page, product and interface content        |
-| `src/components/` | Layout, navigation, forms, product directory and landing page   |
-| `src/animations/` | Reveal interactions and 3D delivery network with reduced motion |
-| `src/styles/`     | Foundation and CloudNausor styles                               |
-| `src/lib/`        | SEO, validation and server-side enquiry delivery                |
-| `src/config/`     | Security headers                                                |
-| `tests/`          | Unit, component and browser tests                               |
+| Path              | Purpose                                                       |
+| ----------------- | ------------------------------------------------------------- |
+| `app/`            | Page routes, metadata, social images and contact API          |
+| `src/content/`    | CloudNausor company, page, product and interface content      |
+| `src/components/` | Layout, navigation, forms, product directory and landing page |
+| `src/fonts/`      | Self-hosted Manrope (SIL Open Font License)                   |
+| `src/styles/sky/` | Active styles: base, chrome, planner, sheets, home, pages     |
+| `src/lib/`        | SEO, validation and server-side enquiry delivery              |
+| `src/config/`     | Security headers                                              |
+| `tests/`          | Unit, component and browser tests                             |
 
 The single-package `pnpm-workspace.yaml` establishes this folder as its own installation boundary even while stored inside another pnpm workspace. There are no workspace dependencies. The TypeScript, Tailwind and Next.js configurations point only inside this project. You can move or clone this entire folder to any location and use the same commands.
 

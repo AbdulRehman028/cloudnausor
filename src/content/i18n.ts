@@ -16,7 +16,7 @@ export const messages = {
     expertise: "What we bring",
     capabilities: "Practical expertise.\nConnected thinking.",
     portfolio: "The product ecosystem",
-    portfolioTitle: "Independent products.\nShared ambition.",
+    portfolioTitle: "AI tools and business software",
     portfolioIntro:
       "Explore a portfolio of AI tools and business software. Each product has its own focus, brand and customer journey.",
     allProducts: "Explore the portfolio",
@@ -55,9 +55,9 @@ export const messages = {
       resources: "Insights",
       technology: "Technology",
     },
-    contactTitle: "Let’s make the next step count.",
+    contactTitle: "Tell us what you need",
     contactIntro:
-      "Tell us what you have in mind. Your enquiry will be directed to this regional team.",
+      "A project to build, a role to fill or a product to explore. A few lines are enough to begin.",
     name: "Your name",
     email: "Work email",
     organisation: "Company",

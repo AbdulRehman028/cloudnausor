@@ -1,0 +1,454 @@
+/* Presentation template: static artwork and a consistent logo-derived palette. */
+:root {
+  --ink: #192b49;
+  --muted: #52637a;
+  --blue: #126e9d;
+  --cyan: #3ea9d7;
+  --soft: #f3f7fb;
+  --line: #dce6ef;
+}
+html,
+.cn-site,
+.cn-site *,
+.cn-site *::before,
+.cn-site *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.cn-site .button:hover,
+.cn-site .button:hover svg,
+.cn-site .cn-division:hover,
+.cn-site .cn-product-card:hover,
+.cn-site .cn-related-grid > a:hover,
+.cn-site .cn-hero-discover:hover > span,
+.cn-site .cn-industry-card-link:hover .cn-industry-card-arrow {
+  transform: none;
+}
+.cn-site .cn-industry-card-link:hover .cn-sector-art {
+  translate: none;
+}
+.site-header {
+  background: #fff;
+  backdrop-filter: none;
+}
+.button {
+  background: #192b49;
+  border-color: #192b49;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.button:hover {
+  background: #254568;
+  border-color: #254568;
+  box-shadow: none;
+}
+.button-outline {
+  background: #fff;
+  border-color: #c3d3e2;
+  color: #192b49;
+}
+.button-outline:hover {
+  background: #edf5fa;
+  border-color: #89b8d1;
+}
+.button-lime {
+  background: #c6e9fa;
+  border-color: #c6e9fa;
+  color: #192b49;
+}
+.button-lime:hover {
+  background: #e4f4fc;
+  border-color: #e4f4fc;
+}
+.button-white-outline {
+  background: transparent;
+  border-color: #8da6bf;
+  color: #fff;
+}
+.button-white-outline:hover {
+  background: #ffffff10;
+  border-color: #bed7ec;
+}
+.eyebrow {
+  color: #126e9d;
+}
+.cn-hero {
+  background: linear-gradient(180deg, #fff 85%, #f4f8fc);
+}
+.cn-hero-grid {
+  grid-template-columns: 1.02fr 1fr;
+  gap: 64px;
+  min-height: 630px;
+  padding-block: 52px;
+}
+.cn-hero-eyebrow {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #126e9d;
+}
+.cn-hero h1 {
+  font-size: clamp(3.2rem, 4.7vw, 4.65rem);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  margin-top: 24px;
+}
+.cn-hero h1 em {
+  color: #1478a6;
+}
+.cn-hero-intro {
+  margin-top: 25px;
+  line-height: 1.8;
+  font-size: 16px;
+  max-width: 460px;
+  color: #52637a;
+}
+.cn-hero .cn-actions {
+  margin-top: 30px;
+  gap: 12px;
+}
+.cn-hero-discover {
+  margin-top: 26px;
+  font-size: 12px;
+}
+.cn-hero-visual {
+  height: 500px;
+  background: radial-gradient(
+    ellipse at 56% 40%,
+    #355c7d,
+    #203956 48%,
+    #192b49 90%
+  );
+  border: 1px solid #29445f;
+  border-radius: 24px;
+  box-shadow: 0 18px 45px -28px #192b4940;
+  overflow: hidden;
+}
+.cn-hero-visual::before {
+  background-image:
+    linear-gradient(#9fcee30b 1px, transparent 1px),
+    linear-gradient(90deg, #9fcee30b 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: none;
+}
+.cn-hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 14% 8% 16%;
+  border: 1px solid #b0d7ed18;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.cn-hero-visual > .cn-sculpture {
+  position: absolute;
+  top: 13%;
+  left: 0;
+  height: 72%;
+  width: 100%;
+  z-index: 1;
+}
+.cn-static-sculpture .cn-sculpture-art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cn-scene-label {
+  top: 23px;
+  left: 24px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #d5e9f6;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+}
+.cn-scene-label i {
+  background: #79c7e8;
+  box-shadow: 0 0 0 4px #79c7e815;
+}
+.cn-scene-card {
+  background: #213f5c;
+  border: 1px solid #9bc8e22b;
+  box-shadow: none;
+  border-radius: 9px;
+  transform: none;
+  padding: 11px 13px;
+  gap: 10px;
+  z-index: 2;
+}
+.cn-scene-card strong {
+  color: #f4f9fd;
+  font-size: 11px;
+}
+.cn-scene-card small {
+  color: #b6d1e4;
+  font-size: 10px;
+}
+.cn-scene-card > span {
+  width: 31px;
+  height: 31px;
+  background: #345b79;
+  color: #b9e4f8;
+  border-radius: 7px;
+}
+.cn-scene-card-engineering {
+  left: auto;
+  right: 20px;
+  top: 20px;
+}
+.cn-scene-card-talent {
+  left: 24px;
+  bottom: 75px;
+  right: auto;
+  top: auto;
+}
+.cn-scene-card-talent > span {
+  background: #345b79;
+  color: #b9e4f8;
+}
+.cn-scene-key {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 24px;
+  margin: 0;
+  border-top: 1px solid #a7c5de26;
+  background: #15274080;
+  color: #d3e4f1;
+  font-size: 10px;
+  gap: 12px;
+}
+.cn-scene-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.cn-scene-key i {
+  font-size: 9px;
+  color: #8dc7e6;
+  font-style: normal;
+}
+.cn-capability-strip {
+  border-block: 0;
+  border-top: 1px solid #dce6ef;
+  padding-block: 23px;
+}
+.cn-capability-strip > a {
+  color: #405773;
+  font-size: 12px;
+}
+.cn-capability-strip > a:hover {
+  color: #126e9d;
+}
+.cn-about {
+  padding-block: 64px;
+}
+.cn-divisions,
+.cn-engagement,
+.cn-faq {
+  background: #f3f7fb;
+}
+.cn-services,
+.cn-products,
+.cn-industries,
+.cn-process {
+  background: #fff;
+}
+.cn-talent {
+  background: #192b49;
+}
+.cn-principles {
+  background: #eaf3f9;
+}
+.cn-cta {
+  background: linear-gradient(115deg, #192b49 45%, #294e6d);
+}
+.site-footer {
+  background: #132138;
+}
+.cn-division,
+.cn-service-panel,
+.cn-product-card,
+.cn-model {
+  box-shadow: none;
+}
+.cn-division .cn-division-art {
+  background: linear-gradient(135deg, #e4f1fa, #f1f7fc);
+}
+.cn-division-talent .cn-division-art {
+  background: linear-gradient(135deg, #e2eaf5, #f0f4fa);
+}
+.cn-service-visual {
+  background: radial-gradient(ellipse, #dceef8, transparent 72%);
+}
+.cn-model-project {
+  background: #192b49;
+  border-color: #192b49;
+}
+.cn-industry-grid .cn-industry-card-people {
+  background: #192b49;
+  border-color: #192b49;
+}
+.cn-product-card .cn-product-visual {
+  background: linear-gradient(135deg, #e8f4fb, #f4f9fc);
+}
+.cn-page-hero .cn-hero-visual {
+  background: radial-gradient(ellipse at 56% 40%, #355c7d, #192b49 85%);
+}
+
+@media (min-width: 1600px) {
+  .cn-hero-grid {
+    min-height: 650px;
+  }
+  .cn-hero h1 {
+    font-size: 4.65rem;
+  }
+  .cn-hero-visual {
+    height: 520px;
+  }
+}
+@media (max-width: 1100px) {
+  .cn-hero-grid {
+    gap: 35px;
+    min-height: 580px;
+    padding-block: 42px;
+  }
+  .cn-hero h1 {
+    font-size: clamp(3rem, 5vw, 4rem);
+  }
+  .cn-hero-visual {
+    height: 470px;
+  }
+  .cn-scene-card-engineering {
+    top: 57px;
+    right: 18px;
+  }
+  .cn-scene-card-talent {
+    bottom: 70px;
+    left: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .cn-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-block: 35px 28px;
+    min-height: 0;
+  }
+  .cn-hero h1 {
+    font-size: clamp(2.9rem, 9.5vw, 4.25rem);
+    max-width: 600px;
+  }
+  .cn-hero h1 br {
+    display: none;
+  }
+  .cn-hero h1 em {
+    display: block;
+  }
+  .cn-hero-intro {
+    max-width: 520px;
+    font-size: 16px;
+    margin-top: 22px;
+  }
+  .cn-hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+  .cn-hero-visual {
+    width: 100%;
+    max-width: 540px;
+    height: 430px;
+    border-radius: 19px;
+  }
+  .cn-hero .cn-actions {
+    margin-top: 26px;
+  }
+  .cn-scene-card-engineering {
+    right: 16px;
+    top: 55px;
+  }
+  .cn-scene-card-talent {
+    left: 16px;
+    bottom: 63px;
+  }
+  .cn-scene-label {
+    top: 20px;
+    left: 18px;
+    font-size: 10px;
+  }
+  .cn-scene-key {
+    padding: 16px;
+    font-size: 9px;
+    gap: 7px;
+  }
+  .cn-scene-key span {
+    gap: 5px;
+  }
+  .cn-capability-strip > a {
+    font-size: 11px;
+  }
+  .cn-about {
+    padding-block: 48px 35px;
+  }
+}
+@media (max-width: 380px) {
+  .cn-hero h1 {
+    font-size: 2.8rem;
+  }
+  .cn-hero-visual {
+    height: 365px;
+  }
+  .cn-hero .cn-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cn-scene-card {
+    padding: 8px 10px;
+    gap: 7px;
+  }
+  .cn-scene-card strong {
+    font-size: 10px;
+  }
+  .cn-scene-card small {
+    font-size: 9px;
+  }
+  .cn-scene-card > span {
+    width: 27px;
+    height: 27px;
+  }
+  .cn-scene-key {
+    padding-inline: 12px;
+    font-size: 8px;
+  }
+  .cn-capability-strip > a {
+    font-size: 10px;
+  }
+}
+@media print {
+  .site-header {
+    position: static;
+  }
+  .cn-hero-grid,
+  .cn-about-grid,
+  .cn-division,
+  .cn-product-card,
+  .cn-model,
+  .cn-industry-card,
+  .cn-process-grid article {
+    break-inside: avoid;
+  }
+  .cn-site {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .cn-hero-discover {
+    display: none;
+  }
+}

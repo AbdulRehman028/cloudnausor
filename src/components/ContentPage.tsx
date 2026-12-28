@@ -1,16 +1,28 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getMessages, type Company } from "@/content";
+import { cloudHome, getMessages, type Company } from "@/content";
 import { metadata } from "@/lib";
 import { ProductDirectory } from "./ProductDirectory";
 import { resolveLocale } from "./SiteLayout";
-import { CallToAction } from "./HomePage";
 import { ContactSection } from "./ContactSection";
+import {
+  CallToAction,
+  CompanyList,
+  EngagementModels,
+  PrinciplesSection,
+} from "./cloudnausor/Sections";
+import { OverlapPlanner } from "./cloudnausor/OverlapPlanner";
+import { TalentGrid } from "./cloudnausor/Explorers";
+import { PageVisual, pagesWithVisual } from "./cloudnausor/Visuals";
+import { Icon } from "./cloudnausor/Icon";
+import { HeroArt, pagesWithArt } from "./cloudnausor/Art";
+import { ContactDetails } from "./cloudnausor/ContactDetails";
+import { MotionStage } from "@/animations";
 
 export function pageMetadata(company: Company, value: string, slug: string) {
-  const locale = resolveLocale(company, value);
-  const t = getMessages(locale);
-  const page = company.pages.find((item) => item.slug === slug);
+  const locale = resolveLocale(company, value),
+    t = getMessages(locale),
+    page = company.pages.find((item) => item.slug === slug);
   if (!page && !["products", "contact"].includes(slug)) notFound();
   return metadata(
     company,
@@ -20,7 +32,6 @@ export function pageMetadata(company: Company, value: string, slug: string) {
     slug,
   );
 }
-
 export function ContentPage({
   company,
   locale: value,
@@ -30,112 +41,251 @@ export function ContentPage({
   locale: string;
   slug: string;
 }) {
-  const locale = resolveLocale(company, value);
-  const t = getMessages(locale);
-  const page = company.pages.find((item) => item.slug === slug);
+  const locale = resolveLocale(company, value),
+    t = getMessages(locale),
+    page = company.pages.find((item) => item.slug === slug);
   if (!page && !["products", "contact"].includes(slug)) notFound();
+  const role = cloudHome.roles.find((item) => item.id === slug),
+    talent = slug === "staffing" || !!role,
+    legal = slug === "privacy",
+    contact = slug === "contact";
   const title =
-    page?.title ?? (slug === "products" ? t.portfolioTitle : t.contactTitle);
-  const intro =
-    page?.intro ?? (slug === "products" ? t.portfolioIntro : t.contactIntro);
+      page?.title ??
+      (slug === "products" ? "AI tools and business software" : t.contactTitle),
+    intro =
+      page?.intro ?? (slug === "products" ? t.portfolioIntro : t.contactIntro);
+  const interest = talent
+    ? "staffing"
+    : slug === "careers"
+      ? "careers"
+      : slug === "partners"
+        ? "partners"
+        : slug === "products"
+          ? "products"
+          : "technology";
+  const primary = talent
+    ? "Discuss your team"
+    : slug === "careers"
+      ? "Introduce yourself"
+      : slug === "partners"
+        ? "Explore a partnership"
+        : slug === "products"
+          ? "Find your starting point"
+          : "Discuss your project";
+  const Stage = legal ? "div" : MotionStage;
+  const visual = pagesWithVisual.includes(slug);
   return (
-    <>
-      <section className="page-hero">
+    <Stage className={`cn-page cn-page-${slug}`}>
+      <section className={`cn-page-hero ${legal ? "cn-page-hero-legal" : ""}`}>
         <div className="container">
-          <Link className="breadcrumb" href={`/${locale}`}>
-            {company.name} / {t.back}
-          </Link>
-          <p className="eyebrow">
-            {page?.eyebrow ?? (slug === "products" ? t.portfolio : t.contact)}
-          </p>
-          <h1>{title}</h1>
-          <p className="page-intro">{intro}</p>
-        </div>
-        <div className="page-decoration" aria-hidden="true">
-          ✳
+          <nav className="cn-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/en">CloudNausor</Link>
+            <span aria-hidden="true">/</span>
+            <span>{page?.eyebrow ?? (contact ? "Contact" : "Products")}</span>
+          </nav>
+          <div
+            className={`cn-page-hero-grid ${visual || slug === "about" || pagesWithArt.includes(slug) ? "" : "is-plain"}`}
+          >
+            <div>
+              <h1>{title}</h1>
+              <p className="page-intro">{intro}</p>
+              {!contact && !legal && (
+                <div className="cn-actions">
+                  <Link
+                    className="button"
+                    href={`/en/contact?interest=${interest}${role ? `&role=${encodeURIComponent(role.name)}` : ""}`}
+                  >
+                    {primary}
+                  </Link>
+                  <Link
+                    className="text-link"
+                    href={
+                      talent
+                        ? "/en/engagement-models"
+                        : slug === "about"
+                          ? "/en/technology"
+                          : "/en/about"
+                    }
+                  >
+                    {talent
+                      ? "Explore engagement models"
+                      : slug === "about"
+                        ? "See what we build"
+                        : "About CloudNausor"}
+                  </Link>
+                </div>
+              )}
+            </div>
+            {visual && <PageVisual slug={slug} />}
+            {slug === "about" && <CompanyList />}
+            <HeroArt slug={slug} />
+          </div>
         </div>
       </section>
+      {["staffing", "hire-remote-teams"].includes(slug) && <OverlapPlanner />}
       {slug === "products" ? (
-        <section className="container section-space">
-          <ProductDirectory locale={locale} brand={company.id} />
-          <p className="directory-note">{t.contactNote}</p>
+        <section className="container cn-section">
+          <ProductDirectory locale={locale} />
+          <div className="cn-product-note">
+            <p>{t.contactNote}</p>
+          </div>
         </section>
-      ) : slug === "contact" ? (
-        <section className="container section-space contact-grid">
+      ) : contact ? (
+        <section className="container cn-section cn-contact-grid">
           <aside>
-            <p className="eyebrow">{company.country}</p>
-            <h2>{company.name}</h2>
-            <p>{company.description}</p>
-            <p className="contact-note">{t.contactNote}</p>
-            <Link className="text-link" href={`/${locale}/privacy`}>
+            <h2>What helps us answer well</h2>
+            <p>
+              Tell us about your project, the expertise you need, or a product
+              you want to explore.
+            </p>
+            <ul className="cn-contact-guidance">
+              <li>
+                <div>
+                  <strong>For a project</strong>
+                  <span>Share the goal, systems and scope.</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>For a team</strong>
+                  <span>Share the role, stack and collaboration needs.</span>
+                </div>
+              </li>
+            </ul>
+            <h2>Reach us directly</h2>
+            <ContactDetails />
+            <Link className="text-link" href="/en/privacy">
               {t.privacy}
             </Link>
           </aside>
-          <ContactSection brand={company.id} locale={locale} />
-        </section>
-      ) : (
-        <section className="container section-space editorial-content">
-          <aside>
-            <span className="eyebrow">{page!.eyebrow}</span>
-            <nav aria-label="On this page">
-              {page!.sections.map((item, index) => (
-                <a href={`#section-${index}`} key={item.title}>
-                  {item.title}
-                </a>
-              ))}
-            </nav>
-          </aside>
-          <div>
-            {page!.sections.map((item, index) => (
-              <article
-                id={`section-${index}`}
-                className="content-section"
-                key={item.title}
-              >
-                <h2>{item.title}</h2>
-                <p>{item.body}</p>
-                {item.items && (
-                  <ul>
-                    {item.items.map((text) => (
-                      <li key={text}>{text}</li>
-                    ))}
-                  </ul>
-                )}
-              </article>
-            ))}
-            {slug === "staffing" && (
-              <div className="specialism-links">
-                {company.pages
-                  .filter((item) => item.slug.startsWith("hire-"))
-                  .map((item) => (
-                    <Link href={`/en/${item.slug}`} key={item.slug}>
-                      {item.sections[0].items?.[0] ?? item.title}
-                      <span>{item.title}</span>
-                    </Link>
-                  ))}
-                <Link href="/en/engagement-models">
-                  Explore engagement models
-                </Link>
-                <Link href="/en/bpo-customer-support">
-                  BPO & customer support
-                </Link>
-              </div>
-            )}
-            {slug === "technology" && (
-              <div className="specialism-links">
-                <Link href="/en/ai-development">AI development</Link>
-                <Link href="/en/software-development">
-                  Software development
-                </Link>
-                <Link href="/en/engagement-models">Engagement models</Link>
-              </div>
-            )}
+          <div className="cn-contact-form-panel">
+            <ContactSection brand={company.id} locale={locale} />
           </div>
         </section>
+      ) : (
+        <>
+          {slug === "staffing" && (
+            <section className="cn-talent cn-section">
+              <div className="container">
+                <div className="cn-section-heading">
+                  <h2>Who you can hire</h2>
+                </div>
+                <TalentGrid />
+                <p className="cn-talent-more">
+                  Need remote support roles instead?{" "}
+                  <Link className="text-link" href="/en/bpo-customer-support">
+                    Explore BPO and customer support
+                  </Link>
+                </p>
+              </div>
+            </section>
+          )}
+          {slug === "engagement-models" && (
+            <section className="container cn-section cn-page-feature">
+              <h2 className="cn-feature-title">Three ways to work together</h2>
+              <EngagementModels />
+            </section>
+          )}
+          <section
+            className={`container cn-section cn-editorial ${legal ? "cn-editorial-legal" : ""}`}
+          >
+            <aside>
+              <h2>On this page</h2>
+              <nav aria-label="On this page">
+                {page!.sections.map((section, index) => (
+                  <a key={section.title} href={`#section-${index}`}>
+                    {section.title}
+                  </a>
+                ))}
+              </nav>
+              {!legal && (
+                <div className="cn-page-aside-note">
+                  <p>
+                    {talent
+                      ? "Have a role in mind? Send the stack, the seniority and the hours you need."
+                      : "Have something specific in mind? A short brief is enough to begin."}
+                  </p>
+                  <Link href={`/en/contact?interest=${interest}`}>
+                    Start a conversation
+                  </Link>
+                </div>
+              )}
+            </aside>
+            <div className="cn-editorial-articles">
+              {page!.sections.map((section, index) => (
+                <article
+                  key={section.title}
+                  id={`section-${index}`}
+                  className="cn-content-section"
+                >
+                  <div>
+                    <h2>{section.title}</h2>
+                    <p>{section.body}</p>
+                    {section.items && (
+                      <ul className="cn-checklist">
+                        {section.items.map((item) => (
+                          <li key={item}>
+                            <Icon name="check" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+          {[
+            "technology",
+            "solutions",
+            "ai-development",
+            "software-development",
+          ].includes(slug) && (
+            <section className="cn-related cn-section">
+              <div className="container">
+                <h2>Related services</h2>
+                <div className="cn-related-grid">
+                  {[
+                    {
+                      title: "AI engineering",
+                      href: "ai-development",
+                    },
+                    {
+                      title: "Software development",
+                      href: "software-development",
+                    },
+                    {
+                      title: "Enterprise technology",
+                      href: "technology",
+                    },
+                    {
+                      title: "Dedicated remote teams",
+                      href: "hire-remote-teams",
+                    },
+                    {
+                      title: "Engagement models",
+                      href: "engagement-models",
+                    },
+                    {
+                      title: "AI product portfolio",
+                      href: "products",
+                    },
+                  ]
+                    .filter((item) => item.href !== slug)
+                    .map((item) => (
+                      <Link key={item.href} href={`/en/${item.href}`}>
+                        <span>{item.title}</span>
+                      </Link>
+                    ))}
+                </div>
+              </div>
+            </section>
+          )}
+        </>
       )}
-      {slug !== "contact" && slug !== "privacy" && (
-        <CallToAction locale={locale} />
-      )}
-    </>
+      {slug === "about" && <PrinciplesSection />}
+      {!contact && !legal && <CallToAction />}
+    </Stage>
   );
 }

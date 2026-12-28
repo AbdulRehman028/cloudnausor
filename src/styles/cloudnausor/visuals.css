@@ -1,0 +1,347 @@
+.cn-sculpture {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  isolation: isolate;
+}
+.cn-sculpture canvas,
+.cn-sculpture-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cn-sculpture-fallback {
+  padding: 6%;
+  transition: opacity 0.3s;
+}
+.cn-sculpture[data-ready="true"] .cn-sculpture-fallback {
+  opacity: 0;
+}
+.cn-hero-visual {
+  position: relative;
+  height: 560px;
+  min-width: 0;
+  background: radial-gradient(
+    ellipse at 52% 48%,
+    #dbf3fa 0%,
+    #f3fbfd 42%,
+    #fff0 70%
+  );
+  isolation: isolate;
+}
+.cn-scene-orbit {
+  position: absolute;
+  inset: 16% 6%;
+  border: 1px solid #d9edf4;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  z-index: -1;
+}
+.cn-scene-label {
+  position: absolute;
+  left: 14%;
+  top: 5%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #466778;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.cn-scene-label i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #099bb4;
+  box-shadow: 0 0 0 5px #099bb410;
+}
+.cn-scene-key {
+  position: absolute;
+  bottom: 5%;
+  left: 10%;
+  right: 2%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: #476476;
+}
+.cn-division-art {
+  position: relative;
+  height: 260px;
+  min-width: 0;
+  background: radial-gradient(ellipse, #d9f2f8, #eef9fc00 72%);
+  overflow: hidden;
+}
+.cn-service-visual {
+  position: relative;
+  min-width: 0;
+  height: 350px;
+  border: 0;
+  background: radial-gradient(ellipse, #dff5fa, #f7fbfd00 73%);
+  border-radius: 0;
+  padding: 0;
+}
+.cn-service-visual > .cn-sculpture {
+  height: 290px;
+}
+.cn-stage-rail {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  border-top: 1px solid #d2e7ee;
+  padding-top: 15px;
+  margin-inline: 10px;
+}
+.cn-stage-rail > span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #365569;
+  flex: 1;
+}
+.cn-stage-rail i {
+  font-style: normal;
+  display: block;
+  color: #087e98;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.cn-global-visual {
+  position: relative;
+  height: 330px;
+  min-width: 0;
+}
+.cn-global-visual > .cn-sculpture {
+  height: 290px;
+}
+.cn-global-legend {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  font-size: 12px;
+  color: #496577;
+}
+.cn-global-legend span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.cn-global-legend b {
+  font-weight: 500;
+  font-size: 10px;
+  color: #087f98;
+  padding: 3px 5px;
+  background: #eaf7fb;
+  border-radius: 4px;
+}
+.cn-product-visual {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  perspective: 700px;
+  background: radial-gradient(ellipse at 50% 70%, #d6edf5, #f1f9fc 60%);
+  border: 0;
+  padding: 0;
+}
+.cn-product-plinth {
+  position: absolute;
+  bottom: 25px;
+  width: 135px;
+  height: 52px;
+  background: linear-gradient(120deg, #fff, #cce8f1);
+  border: 1px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 14px 0 #b9d9e6,
+    0 28px 25px #164b6b13;
+}
+.cn-voice-sculpture {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transform: rotateY(-19deg) rotateX(8deg);
+  margin-top: -24px;
+}
+.cn-voice-sculpture i {
+  width: 10px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #057c99, #4bd1e4);
+  box-shadow: 4px 3px 0 #086783;
+  animation: cn-wave-3d 2s ease-in-out infinite alternate;
+}
+.cn-envelope {
+  position: relative;
+  width: 114px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, #fff, #def5fa);
+  border: 1px solid #fff;
+  border-radius: 13px;
+  box-shadow:
+    7px 8px 0 #b9dae6,
+    12px 20px 30px #16506b18;
+  transform: rotateY(-22deg) rotateX(12deg) rotateZ(-7deg);
+  margin-top: -30px;
+  animation: cn-sculpture-float 5s ease-in-out infinite;
+}
+.cn-envelope > svg {
+  width: 70px;
+  height: 54px;
+  color: #138ba5;
+  stroke-width: 1.1;
+}
+.cn-envelope > span {
+  position: absolute;
+  right: -13px;
+  bottom: -12px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #123b54;
+  color: white;
+  border: 4px solid #e4f5f9;
+}
+.cn-envelope > span svg {
+  width: 19px;
+  height: 19px;
+}
+.cn-interview-sculpture {
+  position: relative;
+  transform: rotateY(-19deg) rotateX(10deg) rotateZ(-6deg);
+  margin-top: -28px;
+  animation: cn-sculpture-float 5s ease-in-out infinite;
+}
+.cn-interview-sculpture > div {
+  width: 100px;
+  height: 124px;
+  border-radius: 14px;
+  background: linear-gradient(140deg, #fff, #edfaff);
+  box-shadow:
+    7px 7px 0 #bddbe8,
+    15px 20px 30px #16506b18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.cn-interview-sculpture > div svg {
+  width: 39px;
+  height: 39px;
+  color: #087e98;
+  margin-bottom: 5px;
+}
+.cn-interview-sculpture > div span {
+  display: block;
+  width: 52px;
+  height: 4px;
+  border-radius: 4px;
+  background: #c4e3ed;
+}
+.cn-interview-sculpture > div span:last-child {
+  width: 34px;
+}
+.cn-interview-sculpture > i {
+  position: absolute;
+  right: -20px;
+  bottom: 15px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: white;
+  background: #087e98;
+  box-shadow: 3px 4px 0 #08667b;
+}
+.cn-interview-sculpture > i svg {
+  width: 23px;
+  height: 23px;
+}
+.cn-portfolio-sculpture {
+  width: 100px;
+  height: 100px;
+  display: grid;
+  place-items: center;
+  background: #f8fdff;
+  box-shadow:
+    8px 9px 0 #b7dae7,
+    15px 23px 30px #123c5520;
+  border-radius: 24px;
+  transform: rotateX(15deg) rotateY(-25deg);
+  margin-top: -25px;
+  animation: cn-sculpture-float 5s ease-in-out infinite;
+}
+.cn-portfolio-sculpture svg {
+  width: 50px;
+  height: 50px;
+  color: #087e98;
+}
+.cn-cta-sculpture {
+  height: 320px;
+  filter: drop-shadow(0 15px 30px #05192920);
+}
+@keyframes cn-sculpture-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+@keyframes cn-wave-3d {
+  to {
+    scale: 1 0.55;
+    translate: 0 3px;
+  }
+}
+[data-motion="paused"] .cn-motion-region *,
+.cn-motion-region[data-visible="false"] * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cn-motion-region * {
+    animation: none !important;
+  }
+}
+@media (max-width: 760px) {
+  .cn-hero-visual {
+    height: 390px;
+  }
+  .cn-scene-key {
+    left: 4%;
+    right: 4%;
+    font-size: 10px;
+  }
+  .cn-scene-label {
+    left: 8%;
+  }
+  .cn-global-legend {
+    gap: 12px;
+  }
+  .cn-division-art {
+    height: 230px;
+  }
+  .cn-service-visual {
+    height: 320px;
+  }
+  .cn-service-visual > .cn-sculpture {
+    height: 250px;
+  }
+  .cn-cta-sculpture {
+    height: 260px;
+  }
+  .cn-product-visual {
+    height: 200px;
+  }
+}

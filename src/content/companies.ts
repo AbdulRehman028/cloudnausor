@@ -5,10 +5,10 @@ export const company: Company = {
   domain: "https://cloudnausor.com",
   region: "Engineering ambition. Delivering together.",
   country: "India · Global delivery",
-  headline: "Big ideas.",
-  emphasis: "The people to build them.",
+  headline: "Build what’s next.",
+  emphasis: "With the right people.",
   description:
-    "AI engineering, software development and dedicated talent from India. Two ways to turn your next ambition into progress.",
+    "AI engineering, software development and dedicated remote teams from India. Hand us a project, or hire the specialists to build it with you.",
   primary: "Build a solution",
   secondary: "Build your team",
   nav: [
@@ -27,6 +27,10 @@ export const company: Company = {
     {
       label: "Company",
       slug: "about",
+    },
+    {
+      label: "Insights",
+      slug: "resources",
     },
   ],
   capabilities: [
@@ -52,7 +56,7 @@ export const company: Company = {
   pages: [
     {
       slug: "solutions",
-      title: "From business challenge to working technology.",
+      title: "From a business problem to working technology",
       eyebrow: "AI & enterprise solutions",
       intro:
         "Work with CloudNausor to connect AI, software and implementation around your global business priorities.",
@@ -78,7 +82,7 @@ export const company: Company = {
     },
     {
       slug: "technology",
-      title: "Engineering that connects the whole picture.",
+      title: "Engineering that fits the systems you already run",
       eyebrow: "Technology services",
       intro:
         "Software is useful when it works with your people, your processes and your existing systems.",
@@ -99,7 +103,7 @@ export const company: Company = {
     },
     {
       slug: "industries",
-      title: "Built around the way your industry works.",
+      title: "Technology shaped by how your industry works",
       eyebrow: "Industry perspectives",
       intro:
         "The best technology decisions begin with an understanding of the people and processes involved.",
@@ -124,7 +128,8 @@ export const company: Company = {
     },
     {
       slug: "about",
-      title: "Regional perspective. Connected expertise.",
+      title:
+        "An engineering company in India, connected to Europe and the Americas",
       eyebrow: "About CloudNausor",
       intro:
         "CloudNausor is the global part of a technology ecosystem connecting France, the United States and India.",
@@ -145,7 +150,7 @@ export const company: Company = {
     },
     {
       slug: "partners",
-      title: "Build a more useful technology ecosystem.",
+      title: "Partner with us on AI and enterprise software",
       eyebrow: "Partnerships",
       intro:
         "Explore commercial, implementation and referral opportunities around AI software and enterprise technology.",
@@ -166,7 +171,7 @@ export const company: Company = {
     },
     {
       slug: "resources",
-      title: "Better questions. Better technology decisions.",
+      title: "Field notes for planning AI and software work",
       eyebrow: "Field notes",
       intro:
         "Practical starting points for planning an AI or software initiative. These are original guides, not customer case studies.",
@@ -191,7 +196,7 @@ export const company: Company = {
     },
     {
       slug: "privacy",
-      title: "A clear starting point for privacy.",
+      title: "How this website handles your information",
       eyebrow: "Website information",
       intro:
         "This implementation notice describes how the website is designed. Entity-specific legal details and a final privacy policy require owner review before launch.",
@@ -212,7 +217,7 @@ export const company: Company = {
     },
     {
       slug: "ai-development",
-      title: "Make AI useful in your product.",
+      title: "Make AI useful in your product",
       eyebrow: "AI development",
       intro:
         "Explore AI applications and implementation with CloudNausor’s engineering team in India.",
@@ -233,7 +238,7 @@ export const company: Company = {
     },
     {
       slug: "software-development",
-      title: "Software shaped around the work.",
+      title: "Software shaped around the work it supports",
       eyebrow: "Software development",
       intro:
         "Discuss web, mobile and enterprise applications, from an initial brief to a defined engineering engagement.",
@@ -254,7 +259,7 @@ export const company: Company = {
     },
     {
       slug: "bpo-customer-support",
-      title: "Support that connects with your operation.",
+      title: "Remote support roles that fit your operation",
       eyebrow: "BPO & customer support",
       intro:
         "Explore remote support and operational roles from India through a scoped CloudNausor staffing enquiry.",
@@ -275,7 +280,7 @@ export const company: Company = {
     },
     {
       slug: "staffing",
-      title: "Build your next team with talent from India.",
+      title: "Build your next team with talent from India",
       eyebrow: "Offshore staffing",
       intro:
         "Discuss experienced technology professionals and dedicated remote teams through CloudNausor. Our initial offer is scoped around your requirements and candidate availability.",
@@ -296,7 +301,7 @@ export const company: Company = {
     },
     {
       slug: "hire-salesforce-developers",
-      title: "Work with salesforce developers from India.",
+      title: "Hire Salesforce developers in India",
       eyebrow: "CloudNausor staffing",
       intro:
         "CRM configuration, application development and integration. Start with a role brief and discuss a potential offshore engagement.",
@@ -322,7 +327,7 @@ export const company: Company = {
     },
     {
       slug: "hire-microsoft-developers",
-      title: "Work with microsoft developers from India.",
+      title: "Hire Microsoft developers in India",
       eyebrow: "CloudNausor staffing",
       intro:
         "Application development across Microsoft technologies. Start with a role brief and discuss a potential offshore engagement.",
@@ -348,7 +353,7 @@ export const company: Company = {
     },
     {
       slug: "hire-java-developers",
-      title: "Work with java developers from India.",
+      title: "Hire Java developers in India",
       eyebrow: "CloudNausor staffing",
       intro:
         "Backend services and enterprise applications. Start with a role brief and discuss a potential offshore engagement.",
@@ -374,7 +379,7 @@ export const company: Company = {
     },
     {
       slug: "hire-ai-engineers",
-      title: "Work with ai engineers from India.",
+      title: "Hire AI engineers in India",
       eyebrow: "CloudNausor staffing",
       intro:
         "AI application development and implementation. Start with a role brief and discuss a potential offshore engagement.",
@@ -400,7 +405,7 @@ export const company: Company = {
     },
     {
       slug: "hire-oracle-consultants",
-      title: "Work with oracle consultants from India.",
+      title: "Hire Oracle consultants in India",
       eyebrow: "CloudNausor staffing",
       intro:
         "Oracle application and enterprise workflow expertise. Start with a role brief and discuss a potential offshore engagement.",
@@ -426,7 +431,7 @@ export const company: Company = {
     },
     {
       slug: "hire-remote-teams",
-      title: "Work with dedicated remote teams from India.",
+      title: "Hire a dedicated remote team in India",
       eyebrow: "CloudNausor staffing",
       intro:
         "A team structure built around your delivery needs. Start with a role brief and discuss a potential offshore engagement.",
@@ -452,7 +457,7 @@ export const company: Company = {
     },
     {
       slug: "engagement-models",
-      title: "The right shape for your next stage.",
+      title: "Choose how we work together",
       eyebrow: "Ways to work together",
       intro:
         "Choose the level of involvement that fits your team, scope and operational needs.",
@@ -477,7 +482,7 @@ export const company: Company = {
     },
     {
       slug: "careers",
-      title: "Build useful technology with us.",
+      title: "Build useful technology with us",
       eyebrow: "Careers & expressions of interest",
       intro:
         "Interested in AI engineering, software development or remote technology delivery? Introduce your experience to CloudNausor.",

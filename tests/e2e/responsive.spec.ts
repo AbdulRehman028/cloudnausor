@@ -70,7 +70,7 @@ test("CloudNausor divisions, staffing specialisms and product filtering work", a
   page,
 }) => {
   await page.goto(`${origin}/en`);
-  await page.getByRole("link", { name: /Explore offshore staffing/ }).click();
+  await page.getByRole("link", { name: "Explore offshore staffing" }).click();
   await expect(page).toHaveURL(`${origin}/en/staffing`);
   await expect(
     page.getByRole("link", { name: /Explore engagement models/ }),

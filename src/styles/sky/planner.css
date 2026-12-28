@@ -1,0 +1,292 @@
+/* Working-hours planner: two working days on one 24-hour dial. */
+.day-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 26px clamp(32px, 5vw, 72px);
+  padding: clamp(24px, 4vw, 56px);
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 80% at 82% 45%, #cde9fb, transparent 75%),
+    linear-gradient(160deg, #eaf5fd, #f4f1fe);
+}
+.day-head {
+  align-self: end;
+}
+.day-head .eyebrow {
+  margin-bottom: 12px;
+}
+.day-dial {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
+  aspect-ratio: 1;
+}
+.day-cities {
+  margin-top: 26px;
+  min-width: 0;
+}
+.day-cities legend,
+.day-start label {
+  color: var(--night);
+  font-weight: 600;
+}
+.day-cities > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 440px;
+  margin-top: 10px;
+}
+.day-cities label {
+  position: relative;
+}
+.day-cities input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.day-cities label span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding-inline: 8px;
+  border-radius: 21px;
+  background: #fff;
+  box-shadow: 0 6px 14px -9px rgb(15 29 63 / 0.4);
+  color: var(--night);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.day-cities label:hover span {
+  color: #5b43b8;
+}
+.day-cities input:checked + span {
+  background: linear-gradient(150deg, #7f62ea, #5338b8);
+  color: #fff;
+}
+.day-cities input:focus-visible + span {
+  outline: 3px solid var(--deep);
+  outline-offset: 2px;
+}
+
+.day-start {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 16px;
+  max-width: 440px;
+}
+.day-start output {
+  color: var(--deep);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.day-start input {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 34px;
+  background: none;
+  cursor: pointer;
+}
+.day-start input::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #2797dc var(--fill), #cfdfee var(--fill));
+}
+.day-start input::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #2797dc var(--fill), #cfdfee var(--fill));
+}
+.day-start input::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -9px;
+  border: 7px solid #fff;
+  border-radius: 50%;
+  background: var(--deep);
+  box-shadow: 0 4px 12px rgb(15 29 63 / 0.35);
+}
+.day-start input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 7px solid #fff;
+  border-radius: 50%;
+  background: var(--deep);
+  box-shadow: 0 4px 12px rgb(15 29 63 / 0.35);
+}
+.day-result {
+  max-width: 440px;
+  min-height: 5.1em;
+  margin-top: 14px;
+  color: var(--night);
+  font-weight: 500;
+}
+.day-foot .button {
+  margin-top: 16px;
+}
+.day-note {
+  max-width: 440px;
+  margin-top: 16px;
+  font-size: var(--step-sm);
+  line-height: 1.55;
+}
+
+.dial-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 22%, #2b4c8f, transparent 48%),
+    linear-gradient(155deg, #1a3163, #0a1736 70%);
+  box-shadow:
+    inset 0 0 0 9px #fff,
+    inset 0 0 0 10px #c9dcec,
+    0 0 0 5px #f7fbff,
+    0 9px 0 5px #b9d3e8,
+    0 46px 60px -22px rgb(15 29 63 / 0.55);
+}
+.dial-arc,
+.dial-track {
+  fill: none;
+}
+.dial-track {
+  stroke: rgb(150 190 240 / 0.13);
+  stroke-width: 34px;
+}
+.dial-arc {
+  transform-origin: 280px 280px;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    stroke-dasharray 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.dial-arc.is-client {
+  stroke: url(#dial-client);
+}
+.dial-arc.is-team {
+  stroke: url(#dial-team);
+}
+.dial-arc.is-shared {
+  stroke: url(#dial-shared);
+}
+.dial-arc.is-glow {
+  stroke: var(--sun);
+  opacity: 0.24;
+}
+.dial-dot {
+  fill: #6f8dbd;
+}
+.dial-hour {
+  fill: #b9cdea;
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.dial-core {
+  position: absolute;
+  inset: 29.5%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #fff, #dcebf8);
+  box-shadow:
+    inset 0 -6px 12px rgb(80 130 180 / 0.25),
+    0 16px 30px -6px rgb(2 9 30 / 0.7);
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.dial-core strong {
+  color: var(--night);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+.dial-core span {
+  max-width: 13ch;
+}
+.dial-tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 18px 10px 12px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 32px -14px rgb(15 29 63 / 0.5);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.dial-tag strong {
+  display: block;
+  color: var(--night);
+  font-size: 1rem;
+}
+.dial-tag .bust {
+  width: 40px;
+  height: 40px;
+}
+.dial-tag.is-client {
+  left: -5%;
+  top: 3%;
+}
+.dial-tag.is-team {
+  right: -5%;
+  bottom: 3%;
+}
+@media (max-width: 960px) {
+  .day-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .day-dial {
+    grid-column: auto;
+    grid-row: auto;
+    margin-block: 8px 20px;
+  }
+  .day-card :is(.day-cities > div, .day-start, .day-result, .day-note) {
+    max-width: none;
+  }
+}
+@media (max-width: 480px) {
+  .day-card {
+    padding: 28px 18px;
+  }
+  .day-dial {
+    margin-block: 34px 46px;
+  }
+  .dial-tag {
+    padding: 7px 13px 7px 8px;
+  }
+  .dial-tag.is-client {
+    left: -2%;
+    top: -7%;
+  }
+  .dial-tag.is-team {
+    right: -2%;
+    bottom: -8%;
+  }
+  .dial-core {
+    font-size: 0.75rem;
+  }
+  .dial-hour {
+    font-size: 19px;
+  }
+}
