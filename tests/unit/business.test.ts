@@ -23,6 +23,7 @@ describe("CloudNausor commercial scope", () => {
       "partners",
       "resources",
       "privacy",
+      "terms",
       "ai-development",
       "software-development",
       "bpo-customer-support",

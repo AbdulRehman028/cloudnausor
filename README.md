@@ -58,7 +58,7 @@ Copy `.env.example` to `.env.local` for local configuration. Set these variables
 | `CONTACT_WEBHOOK_URL`   | HTTPS endpoint receiving validated enquiries                   |
 | `CONTACT_WEBHOOK_TOKEN` | Optional bearer token for that endpoint                        |
 
-Set `SITE_URL` before building. Contact delivery is server-side; secret values must never use a `NEXT_PUBLIC_` prefix. Until a webhook is configured, the form reports that delivery is unavailable. Review the implementation privacy notice and verify legal details before a public release. Apply shared edge rate limiting when deploying multiple server instances.
+Set `SITE_URL` before building. Contact delivery is server-side; secret values must never use a `NEXT_PUBLIC_` prefix. Until a webhook is configured, the form reports that delivery is unavailable. The Privacy Policy and Terms of Service live in `src/content/policies.ts`; the contact form opens them in a popup. Have them reviewed, and update them when the form, cookies or providers change. Apply shared edge rate limiting when deploying multiple server instances.
 
 ## Git
 

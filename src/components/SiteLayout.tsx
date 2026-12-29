@@ -148,7 +148,10 @@ export async function SiteLayout({
                   <span>
                     © {new Date().getFullYear()} CloudNausor. {t.rights}
                   </span>
-                  <Link href="/en/privacy">{t.privacy}</Link>
+                  <span className="footer-policies">
+                    <Link href="/en/privacy">{t.privacy}</Link>
+                    <Link href="/en/terms">{t.terms}</Link>
+                  </span>
                 </div>
               </div>
             </footer>

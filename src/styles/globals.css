@@ -5,6 +5,7 @@
 @import "./sky/sheets.css";
 @import "./sky/home.css";
 @import "./sky/pages.css";
+@import "./sky/policy.css";
 @source '../components';
 @source '../../app';
 /* CloudNausor styles: see docs/DESIGN_SYSTEM.md */

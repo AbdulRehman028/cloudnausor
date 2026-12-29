@@ -24,4 +24,4 @@ CloudNausor was extracted into this independent repository from `WebREdesign/app
 
 The browser suite uses this repository's production server on port 3502 and stops it afterwards. The original preview on port 3002 was preserved. Browser screenshots and the machine-readable report are generated in ignored `test-results/`.
 
-This is local verification, not a production deployment. Configure the contact webhook, review legal/privacy details and set the public canonical origin before public release. No external Git remote was created or pushed.
+This is local verification, not a production deployment. Configure the contact webhook, have the Privacy Policy and Terms of Service reviewed and set the public canonical origin before public release. No external Git remote was created or pushed.

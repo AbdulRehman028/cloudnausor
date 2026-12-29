@@ -19,11 +19,11 @@ it("normalizes operator configuration and rejects non-HTTP origins", () => {
   expect(() => siteOrigin(company)).toThrow();
 });
 
-it("publishes all 22 English content URLs", () => {
+it("publishes all 23 English content URLs", () => {
   vi.stubEnv("SITE_URL", "");
   const urls = makeSitemap(company).map((entry) => entry.url);
-  expect(urls).toHaveLength(22);
-  expect(new Set(urls).size).toBe(22);
+  expect(urls).toHaveLength(23);
+  expect(new Set(urls).size).toBe(23);
   expect(
     urls.every((url) => url.startsWith("https://cloudnausor.com/en")),
   ).toBe(true);

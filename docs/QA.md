@@ -7,4 +7,4 @@
 - Accessibility: no axe WCAG A/AA violations on the homepage, contact, products, AI engineer, engagement-model, staffing and insights pages. This is automated checking, not a manual screen-reader audit.
 - The 3D scene was viewed on one Windows laptop with integrated graphics. It has not been tried on physical phones.
 
-Before launch: configure the contact webhook, complete the legal and privacy details, and approve the revised copy, the simplified logo mark and the use of platform logos.
+Before launch: configure the contact webhook, have the Privacy Policy and Terms of Service reviewed, and approve the revised copy, the simplified logo mark and the use of platform logos.

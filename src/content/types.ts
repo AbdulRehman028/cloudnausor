@@ -5,7 +5,13 @@ export interface PageContent {
   title: string;
   eyebrow: string;
   intro: string;
-  sections: { title: string; body: string; items?: string[] }[];
+  sections: {
+    title: string;
+    body: string;
+    items?: string[];
+    after?: string;
+    contact?: boolean;
+  }[];
 }
 export interface Company {
   id: Brand;

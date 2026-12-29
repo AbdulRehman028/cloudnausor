@@ -1,4 +1,5 @@
 import type { Company } from "./types";
+import { policies } from "./policies";
 export const company: Company = {
   id: "cloudnausor",
   name: "CloudNausor",
@@ -194,27 +195,7 @@ export const company: Company = {
         },
       ],
     },
-    {
-      slug: "privacy",
-      title: "How this website handles your information",
-      eyebrow: "Website information",
-      intro:
-        "This implementation notice describes how the website is designed. Entity-specific legal details and a final privacy policy require owner review before launch.",
-      sections: [
-        {
-          title: "Enquiries",
-          body: "The contact form requests your name, work email, company, area of interest and message. When delivery is configured, these details are sent to the operator’s enquiry service to respond to your request. Do not submit sensitive personal information.",
-        },
-        {
-          title: "Cookies & browser storage",
-          body: "This implementation does not add analytics, advertising cookies or persistent browser storage. Hosting and enquiry providers may process operational data; their identities and retention terms must be documented by the operator before launch.",
-        },
-        {
-          title: "Your information",
-          body: "The operator must provide a verified privacy contact, legal entity details, retention schedule and applicable rights process before accepting public enquiries. Until delivery is configured, the form reports that enquiries cannot be sent.",
-        },
-      ],
-    },
+    ...policies,
     {
       slug: "ai-development",
       title: "Make AI useful in your product",

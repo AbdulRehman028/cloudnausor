@@ -1,10 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cloudHome, getMessages, type Company } from "@/content";
+import {
+  cloudHome,
+  getMessages,
+  isPolicy,
+  policyUpdated,
+  type Company,
+} from "@/content";
 import { metadata } from "@/lib";
 import { ProductDirectory } from "./ProductDirectory";
 import { resolveLocale } from "./SiteLayout";
 import { ContactSection } from "./ContactSection";
+import { PolicyLink } from "./policy/PolicyLink";
+import { PolicyText } from "./policy/PolicyText";
 import {
   CallToAction,
   CompanyList,
@@ -47,7 +55,7 @@ export function ContentPage({
   if (!page && !["products", "contact"].includes(slug)) notFound();
   const role = cloudHome.roles.find((item) => item.id === slug),
     talent = slug === "staffing" || !!role,
-    legal = slug === "privacy",
+    legal = isPolicy(slug),
     contact = slug === "contact";
   const title =
       page?.title ??
@@ -89,6 +97,11 @@ export function ContentPage({
             <div>
               <h1>{title}</h1>
               <p className="page-intro">{intro}</p>
+              {isPolicy(slug) && (
+                <p className="policy-updated">
+                  {t.updated} {policyUpdated}
+                </p>
+              )}
               {!contact && !legal && (
                 <div className="cn-actions">
                   <Link
@@ -154,9 +167,9 @@ export function ContentPage({
             </ul>
             <h2>Reach us directly</h2>
             <ContactDetails />
-            <Link className="text-link" href="/en/privacy">
+            <PolicyLink className="text-link" policy="privacy" locale={locale}>
               {t.privacy}
-            </Link>
+            </PolicyLink>
           </aside>
           <div className="cn-contact-form-panel">
             <ContactSection brand={company.id} locale={locale} />
@@ -219,17 +232,28 @@ export function ContentPage({
                   className="cn-content-section"
                 >
                   <div>
-                    <h2>{section.title}</h2>
-                    <p>{section.body}</p>
-                    {section.items && (
-                      <ul className="cn-checklist">
-                        {section.items.map((item) => (
-                          <li key={item}>
-                            <Icon name="check" />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
+                    {legal ? (
+                      <>
+                        <h2>
+                          {index + 1}. {section.title}
+                        </h2>
+                        <PolicyText section={section} />
+                      </>
+                    ) : (
+                      <>
+                        <h2>{section.title}</h2>
+                        <p>{section.body}</p>
+                        {section.items && (
+                          <ul className="cn-checklist">
+                            {section.items.map((item) => (
+                              <li key={item}>
+                                <Icon name="check" />
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </>
                     )}
                   </div>
                 </article>

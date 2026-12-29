@@ -44,7 +44,12 @@ export const messages = {
     company: "Company",
     connect: "Connect",
     ecosystem: "Our ecosystem",
-    privacy: "Privacy information",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
+    updated: "Last updated:",
+    onThisPage: "On this page",
+    backToForm: "Back to the form",
+    closePopup: "Close",
     rights: "All rights reserved.",
     back: "Back to home",
     read: "Explore our approach",
@@ -68,8 +73,9 @@ export const messages = {
     sending: "Sending…",
     required:
       "All fields are required. Do not include sensitive personal information.",
-    consent:
-      "I have read the privacy information and agree to be contacted about this enquiry.",
+    consentStart: "I agree to the",
+    consentAnd: "and",
+    consentEnd: ", and to being contacted about this enquiry.",
     options: [
       "AI solutions",
       "Software & integration",
